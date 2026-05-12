@@ -1,0 +1,132 @@
+{
+    "dashboards_data": [
+        {
+            "name": "Overview",
+            "description": "Provides a high-level overview of the health and performance of automated processes, focusing on error rates, execution trends, and automation effectiveness",
+            "status": "ENABLED",
+            "layout": [
+                {
+                    "id": "row-3968",
+                    "data": [
+                        {
+                            "key": "xql",
+                            "data": {
+                                "type": "Custom XQL",
+                                "title": "Automated actions by status",
+                                "width": 33.333333333333336,
+                                "height": 511,
+                                "phrase": "dataset = cisco_etd_raw\n| comp count() by logType\n| view graph type = pie xaxis = logType yaxis = count_1 valuecolor('audit','#de5c17') ",
+                                "time_frame": {
+                                    "relativeTime": 604800000
+                                },
+                                "viewOptions": {
+                                    "type": "single",
+                                    "commands": [
+                                        {
+                                            "command": {
+                                                "op": "=",
+                                                "name": "subtype",
+                                                "value": "standard"
+                                            }
+                                        },
+                                        {
+                                            "command": {
+                                                "op": "=",
+                                                "name": "yaxis",
+                                                "value": "task_count"
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "key": "xql",
+                            "data": {
+                                "type": "Custom XQL",
+                                "title": "Actions by verdict",
+                                "width": 33.333333333333336,
+                                "height": 511,
+                                "phrase": "dataset = indicators\n| filter verdict != null and verdict != \"\"\n| comp count() as action_count by verdict\n| sort desc action_count\n| view graph type = pie xaxis = verdict yaxis = action_count legend_percentage = `true` ",
+                                "time_frame": {
+                                    "relativeTime": 604800000
+                                },
+                                "viewOptions": {
+                                    "type": "pie",
+                                    "commands": [
+                                        {
+                                            "command": {
+                                                "op": "=",
+                                                "name": "xaxis",
+                                                "value": "verdict"
+                                            }
+                                        },
+                                        {
+                                            "command": {
+                                                "op": "=",
+                                                "name": "yaxis",
+                                                "value": "action_count"
+                                            }
+                                        },
+                                        {
+                                            "command": {
+                                                "op": "=",
+                                                "name": "legend_percentage",
+                                                "value": "`true`"
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "key": "xql",
+                            "data": {
+                                "type": "Custom XQL",
+                                "title": "Automated vs manual actions",
+                                "width": 33.333333333333336,
+                                "height": 511,
+                                "phrase": "dataset = scripts_and_commands_metrics\n| alter action_type = if(is_manual = true, \"Manual\", \"Automated\")\n| comp count() as action_count by action_type\n| sort desc action_count\n| view graph type = pie xaxis = action_type yaxis = action_count legend_percentage = `true` ",
+                                "time_frame": {
+                                    "relativeTime": 604800000
+                                },
+                                "viewOptions": {
+                                    "type": "pie",
+                                    "commands": [
+                                        {
+                                            "command": {
+                                                "op": "=",
+                                                "name": "xaxis",
+                                                "value": "action_type"
+                                            }
+                                        },
+                                        {
+                                            "command": {
+                                                "op": "=",
+                                                "name": "yaxis",
+                                                "value": "action_count"
+                                            }
+                                        },
+                                        {
+                                            "command": {
+                                                "op": "=",
+                                                "name": "legend_percentage",
+                                                "value": "`true`"
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                }
+            ],
+            "default_dashboard_id": 1,
+            "global_id": "03ffcf649a8a4cd6b9e0170b794baa89",
+            "metadata": {
+                "params": []
+            }
+        }
+    ],
+    "fromVersion": "6.10.0"
+}

@@ -1,0 +1,23 @@
+{
+    "name": "Overview",
+    "description": "Ingests Cisco Email Threat Defense data into Cortex XSIAM for email threat detection and response.",
+    "support": "partner",
+    "currentVersion": "1.0.0",
+    "author": "Nusummit",
+    "url": "",
+    "email": "",
+    "categories": [
+        "Analytics & SIEM"
+    ],
+    "tags": [
+        "Tags of the pack",
+        "comma separated values:"
+    ],
+    "useCases": [],
+    "keywords": [],
+    "marketplaces": [
+        "marketplacev2"
+    ],
+    "firstCreated": "2026-05-07T12:57:59Z",
+    "githubUser": []
+}
